@@ -503,12 +503,16 @@ footer{font-size:12px;color:var(--faint);text-align:center;display:grid;gap:4px}
     } else $('ratio').hidden = true;
   }
 
+  // 바로가기 주소: /loan/#limit, /loan/#monthly, /loan/#cash
+  const HASHES = ['limit','monthly','cash'];
   function select(i){
     [['t1','p1'],['t2','p2'],['t3','p3']].forEach(([t,p],k)=>{
       $(t).setAttribute('aria-selected', k===i ? 'true':'false');
       $(p).hidden = k!==i;
     });
     try{ localStorage.setItem('loan-tab', i); }catch(e){}
+    const h = '#'+HASHES[i];
+    if (location.hash !== h) try{ history.replaceState(null, '', h); }catch(e){}
   }
   $('t1').addEventListener('click', ()=>select(0));
   $('t2').addEventListener('click', ()=>select(1));
@@ -602,7 +606,16 @@ footer{font-size:12px;color:var(--faint);text-align:center;display:grid;gap:4px}
   $('t3').addEventListener('click', ()=>{ syncCash(); calcCash(); select(2); });
 
   calcLimit(); calcPay(); syncCash(); calcCash();
-  try{ const t = localStorage.getItem('loan-tab'); if (t === '1' || t === '2') select(+t); }catch(e){}
+  function openFromHash(){
+    const i = HASHES.indexOf(location.hash.slice(1));
+    if (i < 0) return false;
+    if (i === 2) { syncCash(); calcCash(); }
+    select(i); return true;
+  }
+  window.addEventListener('hashchange', openFromHash);
+  if (!openFromHash()) {
+    try{ const t = localStorage.getItem('loan-tab'); if (t === '1' || t === '2') select(+t); }catch(e){}
+  }
 })();
 </script>
 
