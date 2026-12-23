@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="출산 예정월, 몇째, 지역, 어린이집 시기를 고르면 2027년 바뀌는 출산지원금(아이맞이지원금·아동기본수당)을 지금 제도와 비교해 계산해줘요.">
+<meta property="og:title" content="우리 아기 출산지원금 계산기">
+<meta property="og:description" content="2027년부터 바뀌는 아이맞이지원금·아동기본수당, 우리 집은 얼마 받을까?">
+<link rel="icon" href="/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>출산지원금 계산기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jua&family=Gowun+Dodum&display=swap">
+<style>
+:root{color-scheme:light;--bg:#e4f5b8;--card:#ffffff;--ink:#1f2a12;--muted:#56604a;--line:#d9e8b0;--lime:#9bd13a;--pink:#ff7fa6;--pinksoft:#ffe3ec;--old:#c4cbb6;--chip:#f3fadf}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#1b2410;--card:#26301a;--ink:#f1f6e4;--muted:#bcc6a9;--line:#3a4728;--lime:#a6dc4a;--pink:#ff93b5;--pinksoft:#4a2833;--old:#5b6550;--chip:#313d22}}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "Gowun Dodum",system-ui,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;overflow-x:clip;
+  padding:20px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+main{max-width:480px;margin:0 auto}
+h1,h2,.big,.seg label,.num{font-family:"Jua",system-ui,sans-serif;font-weight:400}
+h1{font-size:clamp(32px,9vw,42px);line-height:1.1;margin:8px 0 6px}
+.lead{margin:0 0 16px;color:var(--muted)}
+.card{background:var(--card);border-radius:22px;padding:20px 18px;margin-bottom:14px;box-shadow:0 2px 0 var(--line)}
+.f{margin-bottom:18px}.f:last-child{margin-bottom:0}
+.lab{display:block;font-weight:700;margin-bottom:8px}
+select{width:100%;font:inherit;font-size:17px;min-height:48px;padding:0 14px;border-radius:14px;border:2px solid var(--line);background:var(--chip);color:var(--ink)}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(88px,1fr));gap:8px}
+.seg input{position:absolute;opacity:0;pointer-events:none}
+.seg label{display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px 8px;border-radius:14px;background:var(--chip);border:2px solid var(--line);font-size:17px;line-height:1.2;cursor:pointer}
+.seg input:checked+label{background:var(--lime);border-color:var(--lime);color:#1f2a12}
+.seg input:focus-visible+label,select:focus-visible,a:focus-visible{outline:3px solid var(--pink);outline-offset:2px}
+.hint{font-size:14px;color:var(--muted);margin:6px 0 0}
+.res{background:var(--pink);color:#2a0f18;border-radius:22px;padding:20px 18px;margin-bottom:14px}
+.res .tag{display:inline-block;background:#fff;border-radius:99px;padding:2px 12px;font-size:14px}
+.big{font-size:clamp(44px,13vw,60px);line-height:1.05;margin:10px 0 4px}
+.big small{font-size:.45em}
+.res p{margin:4px 0 0}
+h2{font-size:24px;line-height:1.2;margin:0 0 12px}
+.cmp{display:grid;gap:10px}
+.row .t{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.row .t b{font-family:"Jua",sans-serif;font-weight:400;font-size:18px}
+.bar{height:22px;border-radius:8px;background:var(--chip);overflow:hidden;margin-top:3px}
+.bar i{display:block;height:100%;border-radius:8px;background:var(--old)}
+.row.new .bar i{background:var(--lime)}
+.diff{margin:12px 0 0;padding:10px 12px;border-radius:14px;background:var(--pinksoft);font-size:15px}
+.chart{display:flex;align-items:flex-end;gap:2px;height:150px;margin-top:6px}
+.chart div{flex:1;display:flex;flex-direction:column-reverse;height:100%}
+.chart s{display:block;background:var(--lime);border-radius:3px 3px 0 0;text-decoration:none}
+.chart u{display:block;background:var(--pink);border-radius:3px 3px 0 0;text-decoration:none}
+.axis{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:4px}
+.key{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;margin-top:8px}
+.key span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px;background:var(--lime)}
+.key span.p::before{background:var(--pink)}
+ul.items{list-style:none;padding:0;margin:0}
+ul.items li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px dashed var(--line)}
+ul.items li:last-child{border:0}
+ul.items li span{color:var(--muted);font-size:14px;display:block}
+.num{font-size:18px;white-space:nowrap}
+.note{font-size:14px;color:var(--muted)}
+.note ul{padding-left:18px;margin:8px 0}
+.note a{color:inherit}
+footer{text-align:center;font-size:14px;color:var(--muted);margin-top:18px}
+</style>
+</head>
+<body>
+<main>
+  <p class="note" style="margin:0">2026년 12월 기준 · 국회 본회의 통과 전</p>
+  <h1>우리 아기 출산지원금 계산기</h1>
+  <p class="lead">첫만남이용권·부모급여·아동수당이 내년부터 아이맞이지원금·아동기본수당으로 바뀌어요. 우리 집은 얼마 받는지 골라보세요.</p>
+
+  <form class="card" id="form">
+    <div class="f">
+      <label class="lab" for="birth">출산 예정월</label>
+      <select id="birth"></select>
+    </div>
+    <div class="f">
+      <span class="lab">몇째 아이예요?</span>
+      <div class="seg">
+        <input type="radio" name="order" id="o1" value="1" checked><label for="o1">첫째</label>
+        <input type="radio" name="order" id="o2" value="2"><label for="o2">둘째</label>
+        <input type="radio" name="order" id="o3" value="3"><label for="o3">셋째 이상</label>
+      </div>
+    </div>
+    <div class="f">
+      <span class="lab">사는 곳</span>
+      <div class="seg">
+        <input type="radio" name="region" id="r0" value="0" checked><label for="r0">일반지역</label>
+        <input type="radio" name="region" id="r1" value="1"><label for="r1">우대지역</label>
+      </div>
+      <p class="hint">우대지역은 인구감소지역 중심으로 정해질 예정이고, 명단은 아직 발표 전이에요.</p>
+    </div>
+    <div class="f">
+      <span class="lab">어린이집은 언제부터?</span>
+      <div class="seg">
+        <input type="radio" name="care" id="c24" value="24" checked><label for="c24">두 돌까지 집에서</label>
+        <input type="radio" name="care" id="c12" value="12"><label for="c12">첫 돌부터</label>
+        <input type="radio" name="care" id="c6" value="6"><label for="c6">생후 6개월부터</label>
+        <input type="radio" name="care" id="c3" value="3"><label for="c3">생후 3개월부터</label>
+      </div>
+    </div>
+  </form>
+
+  <section class="res" aria-live="polite">
+    <span class="tag" id="sys"></span>
+    <div class="big" id="total2"></div>
+    <p id="sub"></p>
+  </section>
+
+  <section class="card">
+    <h2>지금 제도와 비교하면</h2>
+    <div class="cmp" id="cmp"></div>
+    <p class="diff" id="diff"></p>
+  </section>
+
+  <section class="card">
+    <h2>언제 얼마씩 들어올까?</h2>
+    <p class="hint" style="margin:0 0 4px" id="chartNote"></p>
+    <div class="chart" id="chart" aria-hidden="true"></div>
+    <div class="axis"><span>태어난 달</span><span>첫 돌</span><span>두 돌</span></div>
+    <div class="key" id="key"></div>
+  </section>
+
+  <section class="card">
+    <h2>받는 돈 하나씩 보기</h2>
+    <ul class="items" id="items"></ul>
+  </section>
+
+  <section class="card note">
+    <h2 style="color:var(--ink)">꼭 알아두세요</h2>
+    <ul>
+      <li>2027년 1월 1일 이후 태어난 아이부터 바뀐 제도가 적용돼요. 1~6월생은 먼저 지금 제도로 받고, 7월 시행 후 새 기준과의 차액을 정산받을 예정이에요.</li>
+      <li>어린이집 보육료는 두 제도 모두 따로 지원돼서 계산에서 뺐어요. 지금 제도에서 어린이집에 다니면 부모급여에서 보육료(0세반 월 58.4만원, 1세반 월 51.5만원)를 빼고 남는 돈만 현금으로 받아요.</li>
+      <li>아동수당은 13세 생일 전까지 받는다고 보고 계산했어요(2030년까지 단계적 확대). 2026년생은 월 10만원 그대로예요.</li>
+      <li>아이맞이지원금의 현금 지급 방식, 우대지역 명단, 신청 방법은 아직 발표 전이에요. 지자체가 따로 주는 출산축하금은 포함하지 않았어요.</li>
+      <li>법안이 국회 본회의를 통과하기 전이라 금액이 바뀔 수 있어요. 신청 전에 복지로나 주민센터에서 꼭 확인하세요.</li>
+    </ul>
+    <p>참고: <a href="https://www.ibabynews.com/news/articleView.html?idxno=158653">베이비뉴스 12/22</a> · <a href="https://www.etoday.co.kr/news/view/2656096">이투데이 12/3</a> · <a href="https://www.ibabynews.com/news/articleView.html?idxno=157329">어린이집 이용 시 부모급여</a></p>
+  </section>
+
+  <footer><a href="/" style="color:inherit">넝쿨이네</a>가 만들었어요</footer>
+</main>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const months = [[2026,12]];
+  for (let m = 1; m <= 12; m++) months.push([2027,m]);
+  $('birth').innerHTML = months.map(([y,m],i) => `<option value="${y}-${m}"${i===4?' selected':''}>${y}년 ${m}월</option>`).join('');
+
+  const BABY = {0:{1:1000,2:1200,3:1500}, 1:{1:1500,2:1700,3:2000}};
+  const KIDS_MONTHS = 156; // 13세 생일 전까지
+
+  // 지금 제도: 월별 현금(만원), 첫만남이용권 별도
+  function oldPlan(order, k){
+    const meet = order === 1 ? 200 : 300;
+    const parent = [];
+    for (let i = 0; i < 24; i++){
+      const home = i < k;
+      parent.push(i < 12 ? (home ? 100 : 41.6) : (home ? 50 : 0));
+    }
+    const p = parent.reduce((a,b)=>a+b,0);
+    return {meet, parent, p, kid:10, t2: meet + p + 10*24, t13: meet + p + 10*KIDS_MONTHS};
+  }
+  // 바뀐 제도
+  function newPlan(order, region, k){
+    const baby = BABY[region][order];
+    const kid = region ? 30 : 20;
+    const plusM = Math.min(k, 24);
+    const plus = 30 * plusM;
+    return {baby, kid, plusM, plus, t2: baby + plus + kid*24, t13: baby + plus + kid*KIDS_MONTHS};
+  }
+
+  const fmt = v => {
+    const r = Math.round(v);
+    return (r !== v ? '약 ' : '') + r.toLocaleString('ko-KR') + '만원';
+  };
+  const num = v => Math.round(v).toLocaleString('ko-KR');
+
+  function render(){
+    const [y,m] = $('birth').value.split('-').map(Number);
+    const order = +document.querySelector('[name=order]:checked').value;
+    const region = +document.querySelector('[name=region]:checked').value;
+    const k = +document.querySelector('[name=care]:checked').value;
+    const o = oldPlan(order, k), n = newPlan(order, region, k);
+    const isOld = y === 2026;
+    const early = y === 2027 && m <= 6;
+    const cur = isOld ? o : n;
+
+    $('sys').textContent = isOld ? '지금 제도 적용' : early ? '바뀐 제도 적용 · 차액 정산' : '바뀐 제도 적용';
+    $('total2').innerHTML = `${num(cur.t2)}<small>만원</small>`;
+    $('sub').textContent = `두 돌까지 받는 돈이에요. 13세 생일 전까지 모두 합치면 ${fmt(cur.t13)}이에요.`;
+
+    const max = Math.max(o.t13, n.t13);
+    const rows = [
+      ['두 돌까지', o.t2, n.t2],
+      ['13세까지', o.t13, n.t13]
+    ];
+    $('cmp').innerHTML = rows.map(([l,a,b]) => `
+      <div class="row"><div class="t"><span>${l} · 지금 제도</span><b>${fmt(a)}</b></div><div class="bar"><i style="width:${a/max*100}%"></i></div></div>
+      <div class="row new"><div class="t"><span>${l} · 바뀐 제도</span><b>${fmt(b)}</b></div><div class="bar"><i style="width:${b/max*100}%"></i></div></div>`).join('');
+
+    const d2 = n.t2 - o.t2, d13 = n.t13 - o.t13;
+    const word = d => d >= 0 ? `${fmt(d)} 더` : `${fmt(-d)} 덜`;
+    let txt = `바뀐 제도로 받으면 두 돌까지 ${word(d2)}, 13세까지는 ${word(d13)} 받아요.`;
+    if (d2 < 0 && d13 > 0) txt = `두 돌까지는 ${fmt(-d2)} 줄지만, 매달 받는 수당이 늘어서 13세까지는 ${fmt(d13)} 더 받아요.`;
+    if (isOld) txt = `2026년 12월생은 지금 제도를 받아요. 한 달 늦게 1월에 태어나면 두 돌까지 ${word(d2)}, 13세까지 ${word(d13)} 받는 셈이에요.`;
+    if (early) txt += ' 1~6월생은 먼저 지금 제도로 받고, 7월 이후 차액을 정산받을 예정이에요.';
+    $('diff').textContent = txt;
+
+    // 월별 그래프 (0~23개월)
+    const vals = [];
+    for (let i = 0; i < 24; i++){
+      if (isOld) vals.push({lump: i===0 ? o.meet : 0, month: o.parent[i] + o.kid});
+      else vals.push({lump: i%3===0 && i<12 ? n.baby/4 : 0, month: n.kid + (i < n.plusM ? 30 : 0)});
+    }
+    const top = Math.max(...vals.map(v => v.lump + v.month));
+    $('chart').innerHTML = vals.map(v => `<div><s style="height:${v.month/top*100}%"></s><u style="height:${v.lump/top*100}%"></u></div>`).join('');
+    $('key').innerHTML = isOld
+      ? `<span>매달 받는 돈 (부모급여+아동수당)</span><span class="p">첫만남이용권 ${num(o.meet)}만원</span>`
+      : `<span>매달 받는 돈 (아동기본수당${n.plusM ? '+가정양육' : ''})</span><span class="p">아이맞이지원금 분기마다 ${num(n.baby/4)}만원</span>`;
+    $('chartNote').textContent = early
+      ? '7월 시행 후 기준으로 그렸어요. 1~6월생의 실제 지급 시기는 정산 방식 발표 후 달라질 수 있어요.'
+      : '태어난 달부터 두 돌까지, 달마다 들어오는 돈이에요.';
+
+    // 항목
+    const it = isOld ? [
+      ['첫만남이용권', '태어나면 한 번, 바우처', o.meet],
+      ['부모급여', k >= 24 ? '0세 월 100만원, 1세 월 50만원' : `집에서 ${k}개월, 이후 보육료 빼고 남는 돈`, o.p],
+      ['아동수당 (두 돌까지)', '매달 10만원', 240],
+      ['아동수당 (두 돌 이후 13세까지)', '매달 10만원', 10*(KIDS_MONTHS-24)]
+    ] : [
+      ['아이맞이지원금', `첫 1년 동안 분기마다 ${num(n.baby/4)}만원씩 4번`, n.baby],
+      ['가정양육 추가 수당', n.plusM ? `어린이집 안 가는 ${n.plusM}개월 동안 매달 30만원` : '없음', n.plus],
+      ['아동기본수당 (두 돌까지)', `매달 ${n.kid}만원 (현금 반, 지역사랑상품권 반)`, n.kid*24],
+      ['아동기본수당 (두 돌 이후 13세까지)', `매달 ${n.kid}만원`, n.kid*(KIDS_MONTHS-24)]
+    ];
+    $('items').innerHTML = it.map(([a,b,v]) => `<li><div>${a}<span>${b}</span></div><b class="num">${fmt(v)}</b></li>`).join('');
+  }
+
+  $('form').addEventListener('change', render);
+  $('form').addEventListener('submit', e => e.preventDefault());
+  render();
+}
+</script>
+</body>
+</html>
